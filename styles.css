@@ -93,7 +93,6 @@ section{width:100%;display:flex;flex-direction:column;align-items:center;text-al
 .brands{display:flex;align-items:center;gap:.9rem;margin-bottom:1.6rem}
 .brands__cppem{height:124px;width:auto;margin:-14px 0}
 .brands__corp{height:56px;width:auto}
-.brands__corp:first-child{height:68px}
 .brands__divider{width:1px;height:56px;background:var(--line)}
 
 .headline{font-family:"Bebas Neue",sans-serif;font-weight:400;text-transform:uppercase;
@@ -116,7 +115,6 @@ section{width:100%;display:flex;flex-direction:column;align-items:center;text-al
 .duo__head{display:flex;align-items:center;gap:.6rem;text-align:left}
 .duo__head{min-height:clamp(40px,7vw,56px)}
 .duo__brasao{height:clamp(36px,6vw,50px);width:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.6))}
-.duo__card--pm .duo__brasao{height:clamp(40px,6.8vw,56px)}
 @media (max-width:600px){.hide-sm{display:none}}
 .duo__head strong{display:block;font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:clamp(1.5rem,4.4vw,2.1rem);line-height:.9;letter-spacing:.03em}
 .duo__head span{display:block;font-size:clamp(.6rem,1.8vw,.72rem);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
@@ -167,9 +165,9 @@ section{width:100%;display:flex;flex-direction:column;align-items:center;text-al
 .intro.is-leaving .intro__stage{opacity:0;transform:scale(1.18)}
 
 .intro__logos{display:flex;align-items:center;gap:clamp(.5rem,3vw,2.2rem);animation:introShake .45s ease 1.32s}
-.intro__corp{width:clamp(66px,15vw,130px);filter:drop-shadow(0 10px 22px rgba(0,0,0,.8))}
-/* o PNG da PMPE tem mais respiro transparente: compensa para os dois brasões parecerem do mesmo tamanho */
-.intro__corp--pm{width:clamp(80px,18.5vw,160px);animation:introPM 1s cubic-bezier(.2,.9,.25,1.15) .2s both}
+.intro__corp{height:clamp(96px,21vw,180px);width:auto;filter:drop-shadow(0 10px 22px rgba(0,0,0,.8))}
+/* brasões dimensionados pela altura (PNG da PMPE recortado no conteúdo) */
+.intro__corp--pm{animation:introPM 1s cubic-bezier(.2,.9,.25,1.15) .2s both}
 .intro__corp--pc{animation:introPC 1s cubic-bezier(.2,.9,.25,1.15) .3s both}
 .intro__cppem{width:clamp(130px,32vw,270px);animation:introSlam .55s cubic-bezier(.3,1.5,.5,1) 1.05s both,introGlow 2.4s ease-in-out 1.6s infinite}
 @keyframes introPM{from{opacity:0;transform:translateX(-70vw) rotate(-540deg) scale(.3)}to{opacity:1;transform:none}}
@@ -276,7 +274,6 @@ section{width:100%;display:flex;flex-direction:column;align-items:center;text-al
 .kit__head{display:flex;align-items:center;justify-content:center;gap:.6rem;margin-bottom:1.1rem}
 .kit__head{min-height:52px}
 .kit__head img{height:44px;width:auto}
-.kit[data-kit="pmpe"] .kit__head img{height:50px}
 .kit__head strong{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:1.7rem;letter-spacing:.04em;line-height:1}
 .kit__covers{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
 .kit__covers figure{display:flex;flex-direction:column;align-items:center;gap:.55rem}
@@ -302,7 +299,6 @@ section{width:100%;display:flex;flex-direction:column;align-items:center;text-al
 .corp__opt:hover{transform:translateY(-2px);border-color:rgba(212,168,75,.5)}
 .corp__opt:focus-visible{outline:3px solid var(--gold-light);outline-offset:3px}
 .corp__opt img{height:46px;width:auto}
-.corp__opt[data-corp="pmpe"] img{height:52px;margin:-3px 0}
 .corp__opt strong{display:block;font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:1.6rem;line-height:.95;letter-spacing:.03em}
 .corp__opt small{display:block;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .corp__opt[aria-checked="true"]{border-color:var(--gold);background:linear-gradient(180deg,rgba(212,168,75,.22),rgba(14,14,18,.92));
@@ -327,7 +323,6 @@ section{width:100%;display:flex;flex-direction:column;align-items:center;text-al
   background:var(--panel);border:1.5px solid var(--line);transition:transform .2s,border-color .2s,box-shadow .2s}
 .pick__opt:hover,.pick__opt:focus-visible{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 0 24px rgba(212,168,75,.3);outline:none}
 .pick__opt img{height:72px;width:auto;margin-bottom:.3rem}
-.pick__opt[data-pick-go="pmpe"] img{height:84px;margin:-6px 0 calc(.3rem - 6px)}
 .pick__opt strong{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:1.9rem;line-height:1}
 .pick__opt small{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 
@@ -347,12 +342,22 @@ section{width:100%;display:flex;flex-direction:column;align-items:center;text-al
   color:#fff;background:linear-gradient(90deg,var(--red-dark),var(--red-bright),var(--red-dark));box-shadow:0 6px 16px rgba(200,16,46,.5)}
 .card__hat{position:absolute;top:18px;right:18px;width:46px;transform:rotate(18deg);animation:hat 3s ease-in-out infinite}
 @keyframes hat{0%,100%{transform:rotate(18deg)}50%{transform:rotate(8deg)}}
-.card__badge{width:118px;margin-bottom:.6rem;filter:drop-shadow(0 12px 20px rgba(0,0,0,.6))}
-.card__tier{font-size:.66rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
-.card__product{display:block;margin-top:.45rem;font-size:.74rem;font-weight:700;letter-spacing:.04em;color:var(--muted)}
-.card__name{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:clamp(1.9rem,1.5rem + 1.2vw,2.3rem);line-height:1;letter-spacing:.03em;margin:.1rem 0 .5rem;white-space:nowrap}
-.card__redacao{font-size:.88rem;color:var(--muted);min-height:2.8em;margin-bottom:1rem}
-.card__redacao strong{color:var(--gold-light)}
+/* hierarquia dos planos: 1, 2 e 3 estrelas douradas */
+.card__stars{display:flex;gap:.35rem;justify-content:center;height:30px;align-items:center;margin-bottom:.35rem}
+.card__stars i{width:24px;height:24px;background:linear-gradient(180deg,var(--gold-light),var(--gold) 60%,var(--gold-dark));
+  clip-path:polygon(50% 0,61.8% 35.4%,100% 35.4%,69.1% 57.3%,80.9% 91%,50% 70%,19.1% 91%,30.9% 57.3%,0 35.4%,38.2% 35.4%);
+  filter:drop-shadow(0 0 6px rgba(212,168,75,.5))}
+.card--featured .card__stars i{width:28px;height:28px;animation:twinkle 2.4s ease-in-out infinite}
+.card--featured .card__stars i:nth-child(2){animation-delay:.3s}
+.card--featured .card__stars i:nth-child(3){animation-delay:.6s}
+.card__product{display:block;font-size:.66rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.card__name{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:3rem;line-height:1;letter-spacing:.04em;margin:.15rem 0 .7rem;white-space:nowrap}
+.card--featured .card__name{background:linear-gradient(100deg,var(--gold-dark),var(--gold-light) 40%,#fff6d6 50%,var(--gold) 60%,var(--gold-light));
+  background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:goldflow 4s linear infinite}
+.card__pill{display:inline-block;margin-bottom:1.2rem;padding:.4rem .9rem;border-radius:999px;font-size:.78rem;font-weight:800;
+  color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18)}
+.card__pill--off{color:var(--muted);font-weight:700}
+.card__pill--gold{color:#140e04;background:linear-gradient(180deg,var(--gold-light),var(--gold));border-color:transparent;box-shadow:0 0 18px rgba(212,168,75,.35)}
 .card__list{list-style:none;text-align:left;width:100%;display:grid;gap:.45rem;margin-bottom:1.3rem;font-size:.86rem}
 .card__list li{position:relative;padding-left:1.5rem}
 .card__list li::before{content:"✓";position:absolute;left:0;top:0;color:#3fdc7c;font-weight:900}
@@ -452,7 +457,7 @@ section{width:100%;display:flex;flex-direction:column;align-items:center;text-al
   :root{--gutter:1rem}
   body{padding-top:3.4rem}
   .brands{gap:.6rem}
-  .brands__cppem{height:88px;margin:-10px 0}.brands__corp{height:40px}.brands__corp:first-child{height:48px}
+  .brands__cppem{height:88px;margin:-10px 0}.brands__corp{height:42px}
   .brands__divider{height:40px}
   .cd{min-width:3.6rem}.cd__num{font-size:2rem}
   .cta{padding:1rem 1.4rem;font-size:.95rem}

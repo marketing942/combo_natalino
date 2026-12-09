@@ -11,7 +11,7 @@ Página de venda estática (HTML + CSS + JS), no mesmo padrão do `comboPMPE`.
 2. **Hero** com as duas ofertas lado a lado (PMPE | PCPE) e as 3 capas de cada.
    O botão de cada lado já escolhe a prova e rola até os planos.
 3. **Planos:** passo 1, escolher a prova; passo 2, escolher a variação.
-   É **um produto só**, o Plano de Combate Operacional, em 3 variações. Todas
+   É **um produto só**, o Plano de Combate Operacional, em 3 planos: Essencial, Avançado e Elite. Todos
    incluem o mesmo (plano + apostila + caderno de questões + Vade Mecum + 1 ano
    de acesso); muda só o número de correções individuais de redação com a
    professora (0, 3 ou 5).
@@ -27,9 +27,9 @@ Os links ficam em `CHECKOUT`, no topo de `script.js`, um por prova × variação
 
 | Variação (`data-plano`) | PMPE | PCPE |
 |---|---|---|
-| 1 · sem correção (`sem_redacao`) · 12x R$ 62,29 / R$ 597 | `natal-plano-operacional-pmpe` | `natal-plano-operacional-pcpe` |
-| 2 · 3 correções (`redacao_3`) · 12x R$ 83,15 / R$ 797 | `natal-plano-operacional-3-redacoes-pmpe` | `natal-plano-operacional-3-redacoes-pcpe` |
-| 3 · 5 correções (`redacao_5`) · 12x R$ 104,02 / R$ 997 | `natal-plano-operacional-5-redacoes-pmpe` | `natal-plano-operacional-5-redacoes-pcpe` |
+| Essencial · sem correção (`sem_redacao`) · 12x R$ 62,29 / R$ 597 | `natal-plano-operacional-pmpe` | `natal-plano-operacional-pcpe` |
+| Avançado · 3 correções (`redacao_3`) · 12x R$ 83,15 / R$ 797 | `natal-plano-operacional-3-redacoes-pmpe` | `natal-plano-operacional-3-redacoes-pcpe` |
+| Elite (Recomendado) · 5 correções (`redacao_5`) · 12x R$ 104,02 / R$ 997 | `natal-plano-operacional-5-redacoes-pmpe` | `natal-plano-operacional-5-redacoes-pcpe` |
 
 O `produto` do evento `iniciar_checkout` sai como
 `natal_plano_operacional_{plano}_{corp}` (ex.: `natal_plano_operacional_redacao_3_pmpe`).
@@ -56,8 +56,7 @@ funcionando: desative os produtos no checkout ou tire a página do ar.
 ## Assets
 
 - `pmpe-*.png` / `pcpe-*.png`: capas de resumo (apostila), caderno e Vade Mecum
-- `operacional.webp`: selo caveira usado nos 3 cards
-- `tatico.webp`, `supremo.webp`: não são mais usados (ficam na pasta)
+- `operacional.webp`, `tatico.webp`, `supremo.webp`: não usados mais (ficam na pasta)
 
 ## Checklist antes do disparo
 
