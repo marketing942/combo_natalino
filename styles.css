@@ -475,18 +475,53 @@ section{width:100%;display:flex;flex-direction:column;align-items:center;text-al
    TELA, em opacidade de sussurro, com máscara vertical que o apaga perto das
    emendas. Aqui ele alterna de lado seção a seção. O pseudo cobre a largura
    inteira da janela (calc(50% - 50vw)); o body já tem overflow-x:hidden. */
-.plano,.materiais,.mentor,.planos,.agora,.social,.ultima,.faq{position:relative;isolation:isolate}
-.plano::before,.materiais::before,.mentor::before,.planos::before,
-.agora::before,.social::before,.ultima::before,.faq::before{
+.plataforma,.plano,.mentor,.planos,.social,.ultima,.faq{position:relative;isolation:isolate}
+.plataforma::before,.plano::before,.mentor::before,.planos::before,
+.social::before,.ultima::before,.faq::before{
   content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;
   z-index:-1;pointer-events:none;
   background:url("assets/emblema-leao.webp") -270px 50%/auto 620px no-repeat;
   opacity:.06;
   -webkit-mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);
           mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent)}
-.materiais::before,.planos::before,.social::before,.faq::before{background-position:calc(100% + 270px) 50%}
+/* alterna: direita / esquerda, seção a seção */
+.plataforma::before,.mentor::before,.social::before,.faq::before{background-position:calc(100% + 270px) 50%}
 @media (max-width:719px){
-  .plano::before,.materiais::before,.mentor::before,.planos::before,
-  .agora::before,.social::before,.ultima::before,.faq::before{background-size:auto 380px;background-position-x:-165px;opacity:.05}
-  .materiais::before,.planos::before,.social::before,.faq::before{background-position-x:calc(100% + 165px)}
+  .plataforma::before,.plano::before,.mentor::before,.planos::before,
+  .social::before,.ultima::before,.faq::before{background-size:auto 380px;background-position-x:-165px;opacity:.05}
+  .plataforma::before,.mentor::before,.social::before,.faq::before{background-position-x:calc(100% + 165px)}
 }
+
+/* ===================== PLATAFORMA (prints do painel do aluno) =====================
+   Mesmo componente da LP mentoria-individual: duas faixas em sentidos opostos. */
+.platform__rail{position:relative;width:100vw;overflow:hidden;padding:.35rem 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.platform__track{display:flex;gap:1rem;width:max-content;margin:0;padding:0;list-style:none;
+  will-change:transform;animation:rail-left 70s linear infinite}
+.platform__track--rev{animation-name:rail-right;margin-top:1rem}
+.platform__rail:hover .platform__track{animation-play-state:paused}
+/* os prints têm proporções diferentes: o tile fixa 2,2:1 e o object-fit uniformiza,
+   ancorado no topo à esquerda para manter o cabeçalho da plataforma visível */
+.platform__shot{flex:0 0 auto;width:clamp(260px,42vw,440px);aspect-ratio:2.2/1;
+  border:1px solid rgba(212,168,75,.3);border-radius:12px;overflow:hidden;background:#0d0e13;
+  box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.platform__shot img{width:100%;height:100%;object-fit:cover;object-position:left top}
+@keyframes rail-left{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(-50% - .5rem),0,0)}}
+@keyframes rail-right{from{transform:translate3d(calc(-50% - .5rem),0,0)}to{transform:translate3d(0,0,0)}}
+.platform__features{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem 1.9rem;margin-top:2rem;list-style:none}
+.platform__features li{display:flex;align-items:center;gap:.5rem;font-size:.95rem;font-weight:600;color:var(--muted)}
+.platform__features li::before{content:"✓";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;
+  background:var(--gold-soft);color:var(--gold-light);font-size:.72rem;font-weight:800}
+@media (max-width:719px){.platform__rail{overflow-x:auto}}
+
+/* ===================== BOTÕES DE CHECKOUT ===================== 
+   Verde de "comprar" nos planos (Essencial e Avançado); o Elite segue dourado. */
+.cta--card:not(.cta--gold){
+  background:linear-gradient(180deg,#22d65c,#16a34a 55%,#0e7a37);
+  box-shadow:0 0 0 1px rgba(255,255,255,.14) inset,0 10px 28px rgba(22,163,74,.42);
+  animation:ctaPulseGreen 2.4s ease-out infinite}
+.cta--card:not(.cta--gold):hover{box-shadow:0 0 0 1px rgba(255,255,255,.22) inset,0 14px 34px rgba(22,163,74,.58)}
+@keyframes ctaPulseGreen{0%{box-shadow:0 0 0 1px rgba(255,255,255,.14) inset,0 10px 28px rgba(22,163,74,.42),0 0 0 0 rgba(34,214,92,.5)}
+  70%{box-shadow:0 0 0 1px rgba(255,255,255,.14) inset,0 10px 28px rgba(22,163,74,.42),0 0 0 14px rgba(34,214,92,0)}
+  100%{box-shadow:0 0 0 1px rgba(255,255,255,.14) inset,0 10px 28px rgba(22,163,74,.42),0 0 0 0 rgba(34,214,92,0)}}

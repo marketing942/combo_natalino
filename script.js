@@ -13,14 +13,14 @@
    sempre vai junto. */
 const CHECKOUT = {
   pmpe: {
-    sem_redacao: "https://checkout.cppem.com.br/pay/natal-plano-operacional-pmpe",
-    redacao_3:   "https://checkout.cppem.com.br/pay/natal-plano-operacional-3-redacoes-pmpe",
-    redacao_5:   "https://checkout.cppem.com.br/pay/natal-plano-operacional-5-redacoes-pmpe"
+    sem_redacao: "https://checkout.cppem.com.br/pay/oferta-natalina-plano-de-combate-v1",
+    redacao_3:   "https://checkout.cppem.com.br/pay/oferta-natalina-plano-de-combate-v2",
+    redacao_5:   "https://checkout.cppem.com.br/pay/oferta-natalina-plano-de-combate-v3"
   },
   pcpe: {
-    sem_redacao: "https://checkout.cppem.com.br/pay/natal-plano-operacional-pcpe",
-    redacao_3:   "https://checkout.cppem.com.br/pay/natal-plano-operacional-3-redacoes-pcpe",
-    redacao_5:   "https://checkout.cppem.com.br/pay/natal-plano-operacional-5-redacoes-pcpe"
+    sem_redacao: "https://checkout.cppem.com.br/pay/oferta-natalina-plano-de-combate-v1",
+    redacao_3:   "https://checkout.cppem.com.br/pay/oferta-natalina-plano-de-combate-v2",
+    redacao_5:   "https://checkout.cppem.com.br/pay/oferta-natalina-plano-de-combate-v3"
   }
 };
 

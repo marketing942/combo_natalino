@@ -21,22 +21,20 @@ Página de venda estática (HTML + CSS + JS), no mesmo padrão do `comboPMPE`.
 A prova também pode vir pela URL: `?corp=pmpe` ou `?corp=pcpe` (útil em
 anúncio segmentado). A escolha fica salva no navegador.
 
-## Checkout (CONFIRMAR antes de subir)
+## Checkout
 
-Os links ficam em `CHECKOUT`, no topo de `script.js`, um por prova × variação (slugs provisórios):
+Os links ficam em `CHECKOUT`, no topo de `script.js`. É **um link por plano**, igual
+para PMPE e PCPE; a prova escolhida vai no parâmetro `corporacao=pmpe|pcpe`, junto
+com as UTMs, `sck`, `external_id`, `fbp` e `fbc`.
 
-| Variação (`data-plano`) | PMPE | PCPE |
+| Plano (`data-plano`) | Preço | Checkout |
 |---|---|---|
-| Essencial · sem correção (`sem_redacao`) · 12x R$ 62,29 / R$ 597 | `natal-plano-operacional-pmpe` | `natal-plano-operacional-pcpe` |
-| Avançado · 3 correções (`redacao_3`) · 12x R$ 83,15 / R$ 797 | `natal-plano-operacional-3-redacoes-pmpe` | `natal-plano-operacional-3-redacoes-pcpe` |
-| Elite (Recomendado) · 5 correções (`redacao_5`) · 12x R$ 104,02 / R$ 997 | `natal-plano-operacional-5-redacoes-pmpe` | `natal-plano-operacional-5-redacoes-pcpe` |
+| Essencial · sem correção (`sem_redacao`) | 12x R$ 62,29 / R$ 597 | `/pay/oferta-natalina-plano-de-combate-v1` |
+| Avançado · 3 correções (`redacao_3`) | 12x R$ 83,15 / R$ 797 | `/pay/oferta-natalina-plano-de-combate-v2` |
+| Elite (Recomendado) · 5 correções (`redacao_5`) | 12x R$ 104,02 / R$ 997 | `/pay/oferta-natalina-plano-de-combate-v3` |
 
 O `produto` do evento `iniciar_checkout` sai como
 `natal_plano_operacional_{plano}_{corp}` (ex.: `natal_plano_operacional_redacao_3_pmpe`).
-
-Se o checkout tiver **um link só por variação** e separar PM/PC lá dentro, repita
-a mesma URL nas duas colunas. O parâmetro `corporacao=pmpe|pcpe` vai sempre
-junto, além das UTMs, `sck`, `external_id`, `fbp` e `fbc`.
 
 ## Prazo
 
@@ -60,7 +58,7 @@ funcionando: desative os produtos no checkout ou tire a página do ar.
 
 ## Checklist antes do disparo
 
-- [ ] 6 links de checkout conferidos
+- [x] Links de checkout reais (v1, v2, v3)
 - [ ] Preços conferidos nos 3 cards
 - [ ] Testar: comprar sem escolher a prova → modal → checkout certo
 - [ ] Testar `?corp=pcpe` já marcando PCPE
