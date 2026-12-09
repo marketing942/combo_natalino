@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'?l='+l:'';j.async=true;j.src=
+  'https://sgtm.cppem.com.br/metrics/'+dl;f.parentNode.insertBefore(j,f);})
+  (window,document,'script','dataLayer');</script>
+  <!-- End Google Tag Manager -->
+
+  <!-- marca JS ativo + decide a abertura antes do primeiro paint (sem piscar a página) -->
+  <script>
+    (function(d){var c=d.documentElement;c.classList.add("js");
+      var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,seen=false;
+      try{seen=sessionStorage.getItem("cppem_natal_intro")==="1"}catch(e){}
+      if(!rm&&!seen)c.classList.add("intro-on");})(document);
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oferta Natalina CPPEM | Plano de Combate PMPE e PCPE</title>
+  <meta name="description" content="Oferta Natalina CPPEM: Plano de Combate Operacional + apostila, caderno de questões e Vade Mecum, com 1 ano de acesso. A partir de 12x de R$ 62,29. Só no Natal, não volta." />
+  <meta property="og:title" content="Oferta Natalina CPPEM · Plano de Combate PMPE e PCPE" />
+  <meta property="og:description" content="Uma vez por ano. Plano de Combate Operacional + combo de materiais digitais, 1 ano de acesso, a partir de 12x de R$ 62,29." />
+  <meta property="og:image" content="assets/pmpe-resumo.png" />
+  <meta name="theme-color" content="#07080c" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="assets/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="assets/favicon-192.png" />
+  <link rel="apple-touch-icon" href="assets/favicon-192.png" />
+</head>
+<body>
+
+  <!-- ===================== ABERTURA ANIMADA ===================== -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro__half intro__half--l"></div>
+    <div class="intro__half intro__half--r"></div>
+    <div class="intro__stage">
+      <span class="intro__ring"></span>
+      <span class="intro__ring intro__ring--2"></span>
+      <span class="intro__burst" data-burst></span>
+      <div class="intro__logos">
+        <img class="intro__corp intro__corp--pm" src="assets/brasao-pmpe.png" alt="" width="220" height="222" />
+        <img class="intro__cppem" src="assets/logo-cppem.png" alt="" width="420" height="220" />
+        <img class="intro__corp intro__corp--pc" src="assets/brasao-pcpe.png" alt="" width="220" height="222" />
+      </div>
+      <div class="intro__title">
+        <span class="intro__kicker">PMPE <i>✦</i> PCPE</span>
+        <strong class="intro__big">Oferta <em>Natalina</em></strong>
+        <span class="intro__line"></span>
+      </div>
+    </div>
+    <button type="button" class="intro__skip" data-intro-skip>Pular ›</button>
+  </div>
+
+  <!-- neve: canvas leve, desligado com prefers-reduced-motion -->
+  <canvas id="snow" class="snow" aria-hidden="true"></canvas>
+
+  <!-- ===================== TOPBAR ===================== -->
+  <div class="topbar" role="alert">
+    <ul class="lights" aria-hidden="true">
+      <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+      <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+      <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+    </ul>
+    <p class="topbar__text">
+      <span class="topbar__dot" aria-hidden="true"></span>
+      Oferta Natalina · <span class="topbar__count" data-countdown-inline>termina 25/12</span> · não volta em 2027
+    </p>
+  </div>
+
+  <div class="bg" aria-hidden="true"></div>
+  <div class="bg-scrim" aria-hidden="true"></div>
+
+  <main class="page">
+
+    <!-- ===================== HERO ===================== -->
+    <section class="hero">
+      <ul class="baubles" aria-hidden="true">
+        <li class="bauble bauble--gold" style="--l:6%;--h:70px;--d:0s"></li>
+        <li class="bauble bauble--red"  style="--l:16%;--h:118px;--d:.6s"></li>
+        <li class="bauble bauble--gold" style="--l:84%;--h:96px;--d:.3s"></li>
+        <li class="bauble bauble--red"  style="--l:93%;--h:56px;--d:.9s"></li>
+      </ul>
+
+      <div class="brands">
+        <img class="brands__corp a-in a-in--l" src="assets/brasao-pmpe.png" alt="Brasão da Polícia Militar de Pernambuco" width="220" height="222" />
+        <span class="brands__divider a-in" aria-hidden="true"></span>
+        <img class="brands__cppem a-in a-in--pop" src="assets/logo-cppem.png" alt="CPPEM Concursos Públicos" width="420" height="220" />
+        <span class="brands__divider a-in" aria-hidden="true"></span>
+        <img class="brands__corp a-in a-in--r" src="assets/brasao-pcpe.png" alt="Brasão da Polícia Civil de Pernambuco" width="220" height="222" />
+      </div>
+
+      <span class="eyebrow eyebrow--xmas a-in" style="--ad:.25s">
+        <svg class="eyebrow__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9L22 9.6l-5.5 4.8L18.2 22 12 18.2 5.8 22l1.7-7.6L2 9.6l7.1-.7z"/></svg>
+        Oferta Natalina · só uma vez por ano
+      </span>
+
+      <h1 class="headline a-in" style="--ad:.35s">
+        Neste Natal, <span class="hl-gold">dê a farda</span><br />
+        de presente <span class="hl">para você</span>.
+      </h1>
+
+      <!-- as duas ofertas lado a lado -->
+      <div class="duo">
+        <article class="duo__card duo__card--pm a-in a-in--l" style="--ad:.55s">
+          <div class="duo__head">
+            <img class="duo__brasao" src="assets/brasao-pmpe.png" alt="" width="220" height="222" />
+            <div><strong>PMPE</strong><span>Polícia Militar</span></div>
+          </div>
+          <div class="fan" aria-label="Materiais da PMPE: caderno de questões, apostila e Vade Mecum">
+            <img src="assets/pmpe-caderno.png" alt="Caderno Tático de Questões PMPE" width="225" height="313" />
+            <img src="assets/pmpe-resumo.png" alt="Apostila Resumo Bizurado PMPE" width="231" height="316" fetchpriority="high" />
+            <img src="assets/pmpe-vade.png" alt="Vade Mecum Tático PMPE" width="240" height="325" />
+          </div>
+          <button type="button" class="cta cta--shine cta--duo" data-pick-corp="pmpe"><span>Quero <span class="hide-sm">a oferta </span>PMPE</span></button>
+        </article>
+
+        <span class="duo__or a-in a-in--pop" style="--ad:.75s" aria-hidden="true">ou</span>
+
+        <article class="duo__card duo__card--pc a-in a-in--r" style="--ad:.65s">
+          <div class="duo__head">
+            <img class="duo__brasao" src="assets/brasao-pcpe.png" alt="" width="220" height="222" />
+            <div><strong>PCPE</strong><span>Polícia Civil</span></div>
+          </div>
+          <div class="fan" aria-label="Materiais da PCPE: caderno de questões, apostila e Vade Mecum">
+            <img src="assets/pcpe-caderno.png" alt="Caderno Tático de Questões PCPE" width="237" height="318" />
+            <img src="assets/pcpe-resumo.png" alt="Apostila Resumo Bizurado PCPE" width="236" height="336" />
+            <img src="assets/pcpe-vade.png" alt="Vade Mecum Tático PCPE" width="229" height="333" />
+          </div>
+          <button type="button" class="cta cta--shine cta--duo" data-pick-corp="pcpe"><span>Quero <span class="hide-sm">a oferta </span>PCPE</span></button>
+        </article>
+      </div>
+
+      <p class="hero__sub a-in" style="--ad:.8s">
+        <strong>Plano de Combate Operacional + apostila, caderno de questões e Vade Mecum</strong>,
+        com <strong>1 ano de acesso</strong>. Escolha a sua prova: <strong>PMPE ou PCPE</strong>.
+        Preço de Natal que acaba no dia 25 e <strong>não volta</strong>.
+      </p>
+
+      <!-- contagem regressiva -->
+      <div class="countdown a-in" style="--ad:.85s" data-countdown aria-live="polite">
+        <span class="countdown__label">A oferta termina em</span>
+        <div class="countdown__grid">
+          <div class="cd"><span class="cd__num" data-cd="d">00</span><span class="cd__unit">dias</span></div>
+          <div class="cd"><span class="cd__num" data-cd="h">00</span><span class="cd__unit">horas</span></div>
+          <div class="cd"><span class="cd__num" data-cd="m">00</span><span class="cd__unit">min</span></div>
+          <div class="cd"><span class="cd__num" data-cd="s">00</span><span class="cd__unit">seg</span></div>
+        </div>
+      </div>
+
+      <a href="#planos" class="cta cta--shine a-in" style="--ad:.95s" data-scroll>
+        Escolher meu plano de Natal
+        <span class="cta__sub">a partir de 12x de R$ 62,29</span>
+      </a>
+
+      <div class="hero__trust a-in" style="--ad:1.05s">
+        <span class="trust"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>1 ano de acesso</span>
+        <span class="trust"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Pix, cartão ou boleto</span>
+        <span class="trust"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Compra segura</span>
+      </div>
+    </section>
+
+    <!-- faixa rolante de escassez -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Última oferta do ano</span><i>✦</i><span>Só no Natal</span><i>✦</i><span>Não volta em 2027</span><i>✦</i><span>1 ano de acesso</span><i>✦</i><span>PMPE e PCPE</span><i>✦</i>
+        <span>Última oferta do ano</span><i>✦</i><span>Só no Natal</span><i>✦</i><span>Não volta em 2027</span><i>✦</i><span>1 ano de acesso</span><i>✦</i><span>PMPE e PCPE</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ===================== PLANO DE COMBATE ===================== -->
+    <section class="plano" id="plano">
+      <span class="eyebrow">O Plano de Combate Operacional</span>
+      <h2 class="section-title">Um ano inteiro<br /><span class="hl">com missão definida</span></h2>
+
+      <div class="plano__grid">
+        <article class="feat">
+          <span class="feat__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="m10 8 5 3-5 3z"/><path d="M8 21h8"/></svg></span>
+          <h3>Aulas online e objetivas</h3>
+          <p>Direto no que a banca cobra. Assiste no celular, na hora que der.</p>
+        </article>
+        <article class="feat">
+          <span class="feat__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="m9 15 2 2 4-4"/></svg></span>
+          <h3>Cronograma individualizado</h3>
+          <p>Montado para a sua rotina, com metas diárias. Você só cumpre a missão do dia.</p>
+        </article>
+        <article class="feat">
+          <span class="feat__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 2h12a2 2 0 0 1 2 2v12"/><path d="M7 13h6M7 16h4"/></svg></span>
+          <h3>Flashcards, simulados e questões</h3>
+          <p>Treino de verdade: memorizar, resolver e medir antes da prova, não durante.</p>
+        </article>
+        <article class="feat">
+          <span class="feat__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span>
+          <h3>Relatório individual de desempenho</h3>
+          <p>Mostra onde você acerta, onde erra e onde vale gastar a próxima hora.</p>
+        </article>
+        <article class="feat">
+          <span class="feat__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="m8 21 3-6 3 3v3"/><path d="m6 12 3-4 4 1 3 3 3 1"/></svg></span>
+          <h3>Acompanhamento para o TAF</h3>
+          <p>Porque passar na objetiva e cair no teste físico não é aprovação.</p>
+        </article>
+        <article class="feat">
+          <span class="feat__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9.5 16h5"/><path d="M2 12h3M19 12h3"/></svg></span>
+          <h3>IA treinada para acelerar os estudos</h3>
+          <p>Tira dúvida, explica questão e resume conteúdo na hora, sem esperar ninguém.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== MATERIAIS ===================== -->
+    <section class="materiais" id="materiais">
+      <span class="eyebrow">+ Combo de materiais digitais</span>
+      <h2 class="section-title">O arsenal completo <span class="hl">vem junto</span></h2>
+      <p class="section-lead">
+        Em <strong>todas as variações</strong>: apostila para aprender, caderno de questões para treinar
+        e Vade Mecum para revisar. Tudo no celular.
+      </p>
+
+      <div class="kits">
+        <div class="kit" data-kit="pmpe">
+          <div class="kit__head">
+            <img src="assets/brasao-pmpe.png" alt="" width="220" height="222" loading="lazy" />
+            <strong>Kit PMPE</strong>
+          </div>
+          <div class="kit__covers">
+            <figure><img src="assets/pmpe-resumo.png" width="231" height="316" loading="lazy" decoding="async" alt="Apostila Resumo Bizurado PMPE" /><figcaption>Apostila<span>Aprender</span></figcaption></figure>
+            <figure><img src="assets/pmpe-caderno.png" width="225" height="313" loading="lazy" decoding="async" alt="Caderno Tático de Questões PMPE" /><figcaption>Caderno de questões<span>Treinar</span></figcaption></figure>
+            <figure><img src="assets/pmpe-vade.png" width="240" height="325" loading="lazy" decoding="async" alt="Vade Mecum Tático PMPE" /><figcaption>Vade Mecum<span>Revisar</span></figcaption></figure>
+          </div>
+        </div>
+        <div class="kit" data-kit="pcpe">
+          <div class="kit__head">
+            <img src="assets/brasao-pcpe.png" alt="" width="220" height="222" loading="lazy" />
+            <strong>Kit PCPE</strong>
+          </div>
+          <div class="kit__covers">
+            <figure><img src="assets/pcpe-resumo.png" width="236" height="336" loading="lazy" decoding="async" alt="Apostila Resumo Bizurado PCPE" /><figcaption>Apostila<span>Aprender</span></figcaption></figure>
+            <figure><img src="assets/pcpe-caderno.png" width="237" height="318" loading="lazy" decoding="async" alt="Caderno Tático de Questões PCPE" /><figcaption>Caderno de questões<span>Treinar</span></figcaption></figure>
+            <figure><img src="assets/pcpe-vade.png" width="229" height="333" loading="lazy" decoding="async" alt="Vade Mecum Tático PCPE" /><figcaption>Vade Mecum<span>Revisar</span></figcaption></figure>
+          </div>
+        </div>
+      </div>
+      <p class="kits__note">Você recebe o kit da prova que escolher.</p>
+    </section>
+
+    <!-- ===================== MENTOR ===================== -->
+    <section class="mentor" id="professor">
+      <div class="mentor__photo">
+        <img src="assets/everton-mota.webp" width="760" height="950" loading="lazy" decoding="async"
+             alt="Prof. Everton Mota, mentor da CPPEM Concursos" />
+        <span class="mentor__tag"><strong>Prof. Everton Mota</strong>Oficial de Justiça · TJPE</span>
+      </div>
+      <div class="mentor__content">
+        <span class="eyebrow">Quem comanda</span>
+        <h2 class="section-title">Ele começou <span class="hl">bem antes</span> de você</h2>
+        <p>
+          Antes de ser Oficial de Justiça do TJPE, Everton Mota foi servente de pedreiro,
+          vendedor de picolé, garçom e auxiliar de serviços gerais. <strong>Foi o estudo que
+          virou a chave.</strong>
+        </p>
+        <p>
+          De lá pra cá foram <strong>15 aprovações em concursos públicos</strong> e o
+          <strong>Método MDT: Mentalidade, Disciplina e Técnica</strong>. O Plano de Combate é esse
+          método aplicado à PMPE e à PCPE, missão por missão.
+        </p>
+        <div class="stats">
+          <div class="stat"><span class="stat__num">15</span><span class="stat__label">Concursos aprovados</span></div>
+          <div class="stat"><span class="stat__num">14K+</span><span class="stat__label">Alunos aprovados</span></div>
+          <div class="stat"><span class="stat__num">7+</span><span class="stat__label">Anos de sala de aula</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PLANOS ===================== -->
+    <section class="planos" id="planos">
+      <span class="eyebrow eyebrow--xmas">
+        <svg class="eyebrow__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.9L22 9.6l-5.5 4.8L18.2 22 12 18.2 5.8 22l1.7-7.6L2 9.6l7.1-.7z"/></svg>
+        Escolha a sua variação
+      </span>
+      <h2 class="section-title">Três variações. <span class="hl-gold">Um preço que só existe no Natal.</span></h2>
+
+      <!-- passo 1: a prova -->
+      <div class="corp" role="radiogroup" aria-labelledby="corpLabel">
+        <span class="corp__step" id="corpLabel"><b>1</b> Para qual prova você vai?</span>
+        <div class="corp__opts">
+          <button type="button" class="corp__opt" role="radio" aria-checked="false" data-corp="pmpe">
+            <img src="assets/brasao-pmpe.png" alt="" width="220" height="222" />
+            <span><strong>PMPE</strong><small>Polícia Militar</small></span>
+          </button>
+          <button type="button" class="corp__opt" role="radio" aria-checked="false" data-corp="pcpe">
+            <img src="assets/brasao-pcpe.png" alt="" width="220" height="222" />
+            <span><strong>PCPE</strong><small>Polícia Civil</small></span>
+          </button>
+        </div>
+        <span class="corp__step corp__step--2"><b>2</b> Escolha a sua variação</span>
+      </div>
+
+      <div class="planos__grid">
+
+        <!-- VARIAÇÃO 1: SEM CORREÇÃO -->
+        <article class="card" data-plano-card="sem_redacao">
+          <img class="card__badge" src="assets/operacional.webp" width="420" height="520" loading="lazy" decoding="async" alt="" />
+          <span class="card__tier">Variação 1</span>
+          <span class="card__product">Plano de Combate Operacional</span>
+          <h3 class="card__name">Sem correção</h3>
+          <p class="card__redacao">Plano completo, <strong>sem correção individual</strong> de redação</p>
+          <ul class="card__list">
+            <li>Plano de Combate Operacional</li>
+            <li>Apostila + caderno de questões + Vade Mecum</li>
+            <li>Aulas, cronograma, simulados e flashcards</li>
+            <li>Relatório de desempenho e TAF</li>
+            <li>IA de estudos</li>
+            <li class="off">Correções de redação com a professora</li>
+          </ul>
+          <div class="card__price">
+            <span class="card__x">12x de</span>
+            <span class="card__now"><small>R$</small>62,29</span>
+            <span class="card__cash">ou <strong>R$ 597</strong> à vista</span>
+            <span class="card__day">≈ R$ 1,64 por dia de acesso</span>
+          </div>
+          <button type="button" class="cta cta--shine cta--card" data-checkout data-plano="sem_redacao" data-cta="card_sem_redacao">
+            Quero sem correção
+            <span class="cta__sub" data-corp-label>escolha PMPE ou PCPE</span>
+          </button>
+        </article>
+
+        <!-- VARIAÇÃO 2: 3 CORREÇÕES -->
+        <article class="card card--featured" data-plano-card="redacao_3">
+          <span class="card__ribbon">Recomendado</span>
+          <span class="card__hat" aria-hidden="true">
+            <svg viewBox="0 0 64 48"><path d="M6 40c6-20 20-34 40-34 4 0 8 6 8 12-4-2-8-2-10 0-6 6-6 16-8 22z" fill="#C8102E"/><circle cx="56" cy="20" r="6" fill="#fff"/><rect x="2" y="36" width="44" height="10" rx="5" fill="#fff"/></svg>
+          </span>
+          <img class="card__badge" src="assets/operacional.webp" width="420" height="520" loading="lazy" decoding="async" alt="" />
+          <span class="card__tier">Variação 2</span>
+          <span class="card__product">Plano de Combate Operacional</span>
+          <h3 class="card__name">3 correções</h3>
+          <p class="card__redacao">de redação <strong>individual</strong> com a professora</p>
+          <ul class="card__list">
+            <li>Plano de Combate Operacional</li>
+            <li>Apostila + caderno de questões + Vade Mecum</li>
+            <li>Aulas, cronograma, simulados e flashcards</li>
+            <li>Relatório de desempenho e TAF</li>
+            <li>IA de estudos</li>
+            <li class="plus">3 correções individuais de redação</li>
+          </ul>
+          <div class="card__price">
+            <span class="card__x">12x de</span>
+            <span class="card__now"><small>R$</small>83,15</span>
+            <span class="card__cash">ou <strong>R$ 797</strong> à vista</span>
+            <span class="card__day">≈ R$ 2,18 por dia de acesso</span>
+          </div>
+          <button type="button" class="cta cta--shine cta--card cta--gold" data-checkout data-plano="redacao_3" data-cta="card_redacao_3">
+            Quero com 3 correções
+            <span class="cta__sub" data-corp-label>escolha PMPE ou PCPE</span>
+          </button>
+        </article>
+
+        <!-- VARIAÇÃO 3: 5 CORREÇÕES -->
+        <article class="card" data-plano-card="redacao_5">
+          <img class="card__badge" src="assets/operacional.webp" width="420" height="520" loading="lazy" decoding="async" alt="" />
+          <span class="card__tier">Variação 3</span>
+          <span class="card__product">Plano de Combate Operacional</span>
+          <h3 class="card__name">5 correções</h3>
+          <p class="card__redacao">de redação <strong>individual</strong> com a professora</p>
+          <ul class="card__list">
+            <li>Plano de Combate Operacional</li>
+            <li>Apostila + caderno de questões + Vade Mecum</li>
+            <li>Aulas, cronograma, simulados e flashcards</li>
+            <li>Relatório de desempenho e TAF</li>
+            <li>IA de estudos</li>
+            <li class="plus">5 correções individuais de redação</li>
+          </ul>
+          <div class="card__price">
+            <span class="card__x">12x de</span>
+            <span class="card__now"><small>R$</small>104,02</span>
+            <span class="card__cash">ou <strong>R$ 997</strong> à vista</span>
+            <span class="card__day">≈ R$ 2,73 por dia de acesso</span>
+          </div>
+          <button type="button" class="cta cta--shine cta--card" data-checkout data-plano="redacao_5" data-cta="card_redacao_5">
+            Quero com 5 correções
+            <span class="cta__sub" data-corp-label>escolha PMPE ou PCPE</span>
+          </button>
+        </article>
+      </div>
+
+      <p class="planos__note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span>Preço válido só até <strong>25 de dezembro, 23h59</strong>. Depois disso, a Oferta Natalina sai do ar.</span>
+      </p>
+    </section>
+
+    <!-- ===================== POR QUE AGORA ===================== -->
+    <section class="agora">
+      <span class="eyebrow">Por que agora</span>
+      <h2 class="section-title">Quem espera janeiro <span class="hl">já começa atrasado</span></h2>
+
+      <div class="agora__grid">
+        <article class="dor">
+          <span class="dor__mark" aria-hidden="true">✕</span>
+          <div>
+            <h3>"Começo depois das festas"</h3>
+            <p>E aí vem carnaval, vem a rotina, e o edital sai com você ainda no zero.</p>
+          </div>
+        </article>
+        <article class="dor">
+          <span class="dor__mark" aria-hidden="true">✕</span>
+          <div>
+            <h3>Estuda sem saber se está evoluindo</h3>
+            <p>Sem relatório de desempenho, você só descobre onde errou no dia do resultado.</p>
+          </div>
+        </article>
+        <article class="dor">
+          <span class="dor__mark" aria-hidden="true">✕</span>
+          <div>
+            <h3>Deixa a redação para a última semana</h3>
+            <p>Redação melhora com correção individual. Ler modelo pronto não corrige o seu texto.</p>
+          </div>
+        </article>
+        <article class="dor">
+          <span class="dor__mark" aria-hidden="true">✕</span>
+          <div>
+            <h3>Esquece o TAF até a convocação</h3>
+            <p>Condicionamento não se faz em um mês. Quem treina junto com a teoria chega inteiro.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== ALUNOS ===================== -->
+    <section class="social" id="alunos">
+      <span class="eyebrow">Prova real</span>
+      <h2 class="section-title">Gente comum, <span class="hl">farda de verdade</span></h2>
+      <div class="carousel">
+        <ul class="carousel__track">
+          <li class="carousel__item"><img src="assets/aluno1.webp" loading="lazy" decoding="async" alt="Aluno aprovado da CPPEM" /></li>
+          <li class="carousel__item"><img src="assets/aluno2.webp" loading="lazy" decoding="async" alt="Aluno aprovado da CPPEM" /></li>
+          <li class="carousel__item"><img src="assets/aluno3.webp" loading="lazy" decoding="async" alt="Aluno aprovado da CPPEM" /></li>
+          <li class="carousel__item"><img src="assets/aluno4.webp" loading="lazy" decoding="async" alt="Aluno aprovado da CPPEM" /></li>
+          <li class="carousel__item"><img src="assets/aluno5.webp" loading="lazy" decoding="async" alt="Aluno aprovado da CPPEM" /></li>
+          <li class="carousel__item"><img src="assets/aluno6.webp" loading="lazy" decoding="async" alt="Aluno aprovado da CPPEM" /></li>
+          <li class="carousel__item"><img src="assets/aluno7.webp" loading="lazy" decoding="async" alt="Aluno aprovado da CPPEM" /></li>
+          <li class="carousel__item"><img src="assets/aluno8.webp" loading="lazy" decoding="async" alt="Aluno aprovado da CPPEM" /></li>
+          <li class="carousel__item" aria-hidden="true"><img src="assets/aluno1.webp" loading="lazy" decoding="async" alt="" /></li>
+          <li class="carousel__item" aria-hidden="true"><img src="assets/aluno2.webp" loading="lazy" decoding="async" alt="" /></li>
+          <li class="carousel__item" aria-hidden="true"><img src="assets/aluno3.webp" loading="lazy" decoding="async" alt="" /></li>
+          <li class="carousel__item" aria-hidden="true"><img src="assets/aluno4.webp" loading="lazy" decoding="async" alt="" /></li>
+          <li class="carousel__item" aria-hidden="true"><img src="assets/aluno5.webp" loading="lazy" decoding="async" alt="" /></li>
+          <li class="carousel__item" aria-hidden="true"><img src="assets/aluno6.webp" loading="lazy" decoding="async" alt="" /></li>
+          <li class="carousel__item" aria-hidden="true"><img src="assets/aluno7.webp" loading="lazy" decoding="async" alt="" /></li>
+          <li class="carousel__item" aria-hidden="true"><img src="assets/aluno8.webp" loading="lazy" decoding="async" alt="" /></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== NÃO VOLTA ===================== -->
+    <section class="ultima">
+      <div class="ultima__box">
+        <span class="ultima__seal" aria-hidden="true">1x<small>por ano</small></span>
+        <h2 class="section-title">Esta é a <span class="hl-gold">última oferta do ano</span>.</h2>
+        <p>
+          A Oferta Natalina acontece <strong>uma vez por ano</strong>. Quando o relógio zerar no dia 25,
+          estes valores saem do ar e <strong>não voltam em 2027</strong>. Não tem segunda chamada,
+          não tem prorrogação.
+        </p>
+        <ul class="ultima__list">
+          <li>Preço de Natal só até 25/12, 23h59</li>
+          <li>1 ano de acesso a partir da compra</li>
+          <li>Plano de Combate + 3 materiais em todas as variações</li>
+        </ul>
+        <a href="#planos" class="cta cta--shine cta--gold" data-scroll>
+          Garantir meu plano antes que acabe
+          <span class="cta__sub">a partir de 12x de R$ 62,29</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===================== FAQ ===================== -->
+    <section class="faq" id="faq">
+      <span class="eyebrow">Dúvidas</span>
+      <h2 class="section-title">Antes de <span class="hl">fechar a missão</span></h2>
+      <div class="faq__list">
+        <details>
+          <summary>Qual a diferença entre as três variações?</summary>
+          <p>Só a quantidade de correções individuais de redação com a professora: sem correção, 3 ou 5. O Plano de Combate Operacional, os três materiais e o 1 ano de acesso são iguais nas três.</p>
+        </details>
+        <details>
+          <summary>Serve para PMPE e para PCPE?</summary>
+          <p>Sim. Você escolhe a sua prova, PMPE ou PCPE, antes de ir para o pagamento e recebe o kit de materiais dessa prova.</p>
+        </details>
+        <details>
+          <summary>Quanto tempo de acesso eu tenho?</summary>
+          <p>1 ano de acesso, em todas as variações.</p>
+        </details>
+        <details>
+          <summary>Como eu pago?</summary>
+          <p>Pix, cartão de crédito (em até 12x) ou boleto, direto no checkout seguro.</p>
+        </details>
+        <details>
+          <summary>Depois do Natal o preço volta?</summary>
+          <p>Não. A Oferta Natalina acontece uma vez por ano e termina em 25 de dezembro, às 23h59.</p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="footer">
+    <img src="assets/logo-cppem.png" width="420" height="220" alt="CPPEM Concursos Públicos" loading="lazy" />
+    <p>© <span data-year>2026</span> CPPEM Concursos Públicos. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- barra fixa (mobile) -->
+  <div class="sticky" data-sticky>
+    <div class="sticky__info">
+      <strong>Oferta Natalina</strong>
+      <span data-countdown-inline>termina 25/12</span>
+    </div>
+    <a href="#planos" class="cta cta--shine cta--sm" data-scroll>Ver planos</a>
+  </div>
+
+  <!-- escolha da prova (abre se a pessoa clicar em comprar sem ter escolhido) -->
+  <div class="pick" data-pick hidden>
+    <div class="pick__backdrop" data-pick-close></div>
+    <div class="pick__box" role="dialog" aria-modal="true" aria-labelledby="pickTitle">
+      <button type="button" class="pick__close" data-pick-close aria-label="Fechar">×</button>
+      <span class="eyebrow eyebrow--xmas">Último passo</span>
+      <h3 class="pick__title" id="pickTitle">Para qual prova é o seu plano?</h3>
+      <p class="pick__lead">O kit de materiais é o da prova que você escolher.</p>
+      <div class="pick__opts">
+        <button type="button" class="pick__opt" data-pick-go="pmpe">
+          <img src="assets/brasao-pmpe.png" alt="" width="220" height="222" />
+          <strong>PMPE</strong><small>Polícia Militar</small>
+        </button>
+        <button type="button" class="pick__opt" data-pick-go="pcpe">
+          <img src="assets/brasao-pcpe.png" alt="" width="220" height="222" />
+          <strong>PCPE</strong><small>Polícia Civil</small>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
